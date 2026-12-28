@@ -1731,7 +1731,7 @@
      try {
        const apiBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
   ? 'http://localhost:8000'
-  : 'https://onrender.com';
+  : 'https://skyline-wing-harry.onrender.com';
 const res = await fetch(`${apiBase}/api/leaderboard`);
        const rows = await res.json();
        if (Array.isArray(rows) && rows.length > 0) {
@@ -1751,7 +1751,7 @@ const res = await fetch(`${apiBase}/api/leaderboard`);
      try {
        const apiBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
   ? 'http://localhost:8000'
-  : 'https://onrender.com';
+  : 'https://skyline-wing-harry.onrender.com';
 const res = await fetch(`${apiBase}/api/score`, {
          method: 'POST',
          headers: { 'Content-Type': 'application/json' },
@@ -3956,7 +3956,7 @@ polygonOffsetUnits: -12,
      const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 const wsUrl = isLocal
   ? `ws://localhost:8000/ws/${this.mpId}`
-  : `wss://onrender.com{this.mpId}`;
+  : `wss://skyline-wing-harry.onrender.com/ws/${this.mpId}`;
 this.mpSocket = new WebSocket(wsUrl);
      this.mpSocket.onopen = () => {
        mpBadge.style.color = '#00f5d4';
