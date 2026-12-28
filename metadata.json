@@ -1,0 +1,6 @@
+{
+  "name": "Skyline Wing",
+  "description": "An ultra-smooth 3D Plane and Hoverbike flyer game with golden sky rings, sponsor billboards, drifting blimps, procedural Web Audio, and laptop plus mobile controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
