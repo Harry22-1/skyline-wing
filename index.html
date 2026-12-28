@@ -1729,7 +1729,10 @@
    },
    async fetchGlobalLeaderboard() {
      try {
-       const res = await fetch(`http://${window.location.hostname || 'localhost'}:8000/api/leaderboard`);
+       const apiBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? 'http://localhost:8000'
+  : 'https://onrender.com';
+const res = await fetch(`${apiBase}/api/leaderboard`);
        const rows = await res.json();
        if (Array.isArray(rows) && rows.length > 0) {
          const formatted = rows.map((r, i) => ({
@@ -1746,7 +1749,10 @@
    },
    async submitGlobalScore(name, craft, score) {
      try {
-       const res = await fetch(`http://${window.location.hostname || 'localhost'}:8000/api/score`, {
+       const apiBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? 'http://localhost:8000'
+  : 'https://onrender.com';
+const res = await fetch(`${apiBase}/api/score`, {
          method: 'POST',
          headers: { 'Content-Type': 'application/json' },
          body: JSON.stringify({ nickname: name, craft: craft, score: Math.floor(score) }),
@@ -3947,8 +3953,11 @@ polygonOffsetUnits: -12,
      mpBadge.textContent = 'MP: CONNECTING...';
      document.body.appendChild(mpBadge);
 
-     const wsHost = window.location.hostname || 'localhost';
-     this.mpSocket = new WebSocket(`ws://${wsHost}:8000/ws/${this.mpId}`);
+     const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const wsUrl = isLocal
+  ? `ws://localhost:8000/ws/${this.mpId}`
+  : `wss://onrender.com{this.mpId}`;
+this.mpSocket = new WebSocket(wsUrl);
      this.mpSocket.onopen = () => {
        mpBadge.style.color = '#00f5d4';
        mpBadge.textContent = 'MP: LIVE';
